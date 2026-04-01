@@ -1,26 +1,72 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #07111f;
+  --foreground: #edf3fb;
+  --surface: #0b1627;
+  --surface-strong: #112039;
+  --surface-soft: #132541;
+  --muted: #92a6c3;
+  --accent: #7cf2c7;
+  --accent-strong: #48d4a7;
+  --border: rgba(148, 180, 222, 0.16);
+  --warning: #f6d37b;
+  --danger: #ff8a73;
+  --success: #88f0b9;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-sora);
+  --font-mono: var(--font-plex-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  border-color: var(--border);
+}
+
+html {
+  background:
+    radial-gradient(circle at top left, rgba(124, 242, 199, 0.14), transparent 28%),
+    radial-gradient(circle at top right, rgba(76, 123, 255, 0.15), transparent 26%),
+    linear-gradient(180deg, #08111e 0%, #0b1424 48%, #08111e 100%);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sora), sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(124, 242, 199, 0.25);
+}
+
+.surface {
+  background: linear-gradient(180deg, rgba(17, 31, 54, 0.96), rgba(10, 20, 35, 0.96));
+  border: 1px solid var(--border);
+  box-shadow: 0 20px 70px rgba(4, 10, 22, 0.35);
+}
+
+.surface-soft {
+  background: rgba(17, 32, 57, 0.72);
+  border: 1px solid rgba(148, 180, 222, 0.14);
+}
+
+.text-muted {
+  color: var(--muted);
+}
+
+.grid-glow {
+  background-image:
+    linear-gradient(rgba(148, 180, 222, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 180, 222, 0.08) 1px, transparent 1px);
+  background-size: 30px 30px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.7), transparent 90%);
 }
